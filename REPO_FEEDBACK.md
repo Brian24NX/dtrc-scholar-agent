@@ -14,8 +14,12 @@ Two repos are in play:
   our agent plugs into. Findings there are verified against the source; they matter because
   every cohort's agent must run in that system.
 
-> Status: these are written up ready to file as GitHub issues/PRs against the respective
-> repos. Issue/PR links will be added here once filed.
+> **Filed / status:**
+> - AgenticNetwork B1 (credentials & PII): https://github.com/WUSTL-CSPL/AgenticNetwork/issues/1
+> - AgenticNetwork B2 (hardcoded lab-IP default): https://github.com/WUSTL-CSPL/AgenticNetwork/issues/2
+> - agent-skeleton A1 + A2 (broken test command + `.env` gitignore): submitted as a **PR**
+>   (branch `fix/env-gitignore-and-test-collection`) — pending WashU SSO authorization to push.
+> - agent-skeleton A3 (committed `.pptx`): issue pending WashU SSO authorization.
 
 ---
 
