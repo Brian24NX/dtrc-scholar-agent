@@ -1,0 +1,103 @@
+{
+  "name": "Scholar Agent",
+  "description": "Evidence-grounded literature assistant for researchers. Finds real, citable papers via keyless scholarly APIs (OpenAlex, Europe PMC, Crossref), synthesizes and compares evidence with verifiable DOIs/PMIDs, and verifies or debunks citations. It never fabricates references and flags retracted work. Use it for literature discovery, evidence synthesis, evidence comparison, and citation checking.",
+  "url": "http://127.0.0.1:9107/",
+  "version": "0.1.0",
+  "protocolVersion": "0.3.0",
+  "preferredTransport": "JSONRPC",
+  "provider": {
+    "organization": "WashU DTRC — Scholar Agent",
+    "url": "https://github.com/washu-dev/agent-skeleton"
+  },
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "securitySchemes": {},
+  "security": [],
+  "skills": [
+    {
+      "id": "lit/search",
+      "name": "Search the literature",
+      "description": "Find real, citable papers on a topic or research question. Returns titles, authors, year, venue, DOI, links, abstracts, citation counts, and retraction flags. Supports year ranges, open-access-only, and choice of database (OpenAlex, Europe PMC for biomedicine, or Crossref).",
+      "tags": ["lit/search", "literature", "papers", "search", "discovery", "openalex", "pubmed", "read"],
+      "examples": [
+        "Find recent papers on CRISPR off-target effects in T cells since 2021.",
+        "Open-access studies on continuous glucose monitoring in type 2 diabetes.",
+        "Search Europe PMC for wearable sensors in Parkinson's gait analysis."
+      ],
+      "inputModes": ["text/plain", "application/json"],
+      "outputModes": ["text/plain", "application/json"],
+      "security": []
+    },
+    {
+      "id": "lit/synthesize",
+      "name": "Synthesize evidence",
+      "description": "Summarize what the literature says about a question, grounded in retrieved papers with inline [n] citations and a references list. States confidence and limitations, and never cites a source it did not retrieve.",
+      "tags": ["lit/synthesize", "synthesis", "summary", "evidence", "literature-review", "read"],
+      "examples": [
+        "Summarize the evidence on intermittent fasting and insulin sensitivity, with citations.",
+        "What does recent work say about LLMs for clinical note summarization? Cite sources."
+      ],
+      "inputModes": ["text/plain", "application/json"],
+      "outputModes": ["text/plain", "application/json"],
+      "security": []
+    },
+    {
+      "id": "lit/compare_evidence",
+      "name": "Compare evidence across papers",
+      "description": "Compare what multiple papers report about a question, surfacing agreements, contradictions, and gaps, each attributed to a specific retrieved paper.",
+      "tags": ["lit/compare_evidence", "compare", "contradictions", "evidence", "read"],
+      "examples": [
+        "Do studies agree on whether vitamin D supplementation reduces respiratory infections? Compare them.",
+        "Compare findings on remote work and productivity across recent papers."
+      ],
+      "inputModes": ["text/plain", "application/json"],
+      "outputModes": ["text/plain", "application/json"],
+      "security": []
+    },
+    {
+      "id": "lit/verify_citation",
+      "name": "Verify a citation",
+      "description": "Check whether a DOI, title, or reference string refers to a REAL work. Validates a DOI against Crossref and OpenAlex, or looks up a title, and flags likely-fabricated or retracted references. Ideal for checking citations produced by another chatbot or a draft manuscript.",
+      "tags": ["lit/verify_citation", "verify", "citation", "doi", "fact-check", "retraction", "read"],
+      "examples": [
+        "Is this a real paper? 'Smith et al. (2019), Deep learning for protein folding, Nature Methods, doi:10.1038/s41592-019-0666-6'",
+        "Verify DOI 10.1038/nature12373.",
+        "Check whether this reference exists: 'Zhang & Lee, 2020, Quantum transformers for genomics, Cell.'"
+      ],
+      "inputModes": ["text/plain", "application/json"],
+      "outputModes": ["text/plain", "application/json"],
+      "security": []
+    },
+    {
+      "id": "lit/find_related",
+      "name": "Find related or citing works",
+      "description": "Given a known paper's DOI, find topically related works or works that cite it (via OpenAlex). Useful for snowballing a literature review from a seed paper.",
+      "tags": ["lit/find_related", "related", "citing", "snowball", "read"],
+      "examples": [
+        "Find papers related to DOI 10.1038/nbt.3437.",
+        "What recent papers cite 10.1126/science.1258096?"
+      ],
+      "inputModes": ["text/plain", "application/json"],
+      "outputModes": ["text/plain", "application/json"],
+      "security": []
+    },
+    {
+      "id": "lit/status",
+      "name": "Source & configuration status",
+      "description": "Report which scholarly data sources are currently reachable and whether an LLM is configured. Returns booleans only and never any secret values.",
+      "tags": ["lit/status", "status", "health", "diagnostics", "read"],
+      "examples": [
+        "Are the scholarly sources reachable right now?",
+        "Is the agent configured correctly?"
+      ],
+      "inputModes": ["text/plain", "application/json"],
+      "outputModes": ["text/plain", "application/json"],
+      "security": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Secrets — NEVER commit real credentials. Use .env.example as the template.
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+
+# OS
+.DS_Store
